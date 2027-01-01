@@ -33,6 +33,14 @@ Pocet inych znamienok: 1            '#'
 Pocet medzier: 3
 ```
 
+## Testy
+
+Testy preložia `main.c` pomocou `gcc -Wall -Wextra` do dočasného priečinka a overia počty pre rôzne vstupy.
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
 ## Licencia
 
 [GPL-3.0](LICENSE)

@@ -27,8 +27,10 @@ int main()
     alloc(&pol_medzier);
 
     printf("Zadaj %d znakov (pozor, medzera sa rata ako znak!). \nProgram nasledne zrata a vypise pocet samohlasok, spoluhlasok, interpunkcnych znamienok, cislic a inych znakov.\n",LIM);
-    fflush(stdin);
-    fgets(ret_znakov,LIM+1,stdin);
+    if(fgets(ret_znakov,LIM+1,stdin) == NULL)
+    {
+        ret_znakov[0] = '\0';
+    }
 
     printf("\n Zadane znaky su: %s \n",ret_znakov);
 
@@ -201,6 +203,7 @@ void alloc(char **data)
     if(NULL==*data)
     {
         printf("Nedostatok pamate. \n");
+        exit(EXIT_FAILURE);
     }
 
 }
