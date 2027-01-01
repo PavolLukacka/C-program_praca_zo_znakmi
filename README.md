@@ -19,11 +19,19 @@ Písmená s diakritikou program nepočíta, pracuje len so základnou tabuľkou 
 
 ```sh
 gcc main.c -o znaky
+./znaky
 ```
 
-## Známe obmedzenia
+Pre vstup `Ahoj, svet! 2026 #1x` vypíše (skrátené):
 
-Program nesprávne zmenšuje pridelenú pamäť: nepoužije výsledok funkcie `realloc`. Podľa prekladača a systému preto môže vypísať nesprávne znaky alebo skončiť s chybou.
+```text
+Pocet samohlasok: 3                 'A', 'o', 'e'
+Pocet spoluhlasok: 6                'h', 'j', 's', 'v', 't', 'x'
+Pocet cisel: 5                      '2', '0', '2', '6', '1'
+Pocet interpunkcnych znamienok: 2   ',', '!'
+Pocet inych znamienok: 1            '#'
+Pocet medzier: 3
+```
 
 ## Licencia
 

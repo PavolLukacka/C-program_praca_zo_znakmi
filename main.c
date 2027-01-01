@@ -34,7 +34,7 @@ int main()
 
     samohl_spoluhl(ret_znakov,pol_sam, pol_spol, &poc_samohl, &poc_spoluhl); //Zavolanie prvej funkcie
     realoc(&pol_sam,poc_samohl);
-    realoc(&pol_sam,poc_spoluhl);
+    realoc(&pol_spol,poc_spoluhl);
 
     printf(" Pocet samohlasok: %d ", poc_samohl);
     if(poc_samohl > 0)
@@ -67,7 +67,7 @@ int main()
     printf("\n\n");
 
     interp_z_cisla(ret_znakov, pol_cis, pol_interpunk, pol_ineznak, pol_medzier, &poc_cisel, &poc_interp_z, &poc_ine_znaky, &poc_medzier); //Zavolanie druhej funkcie
-    realoc(&pol_cis,poc_samohl);
+    realoc(&pol_cis,poc_cisel);
     realoc(&pol_interpunk,poc_interp_z);
     realoc(&pol_ineznak,poc_ine_znaky);
     realoc(&pol_medzier,poc_medzier);
@@ -118,7 +118,7 @@ int main()
     printf("\n\n");
 
     printf(" Pocet medzier: %d ", poc_medzier);
-    if(poc_ine_znaky> 0)
+    if(poc_medzier > 0)
     {
         printf(" zadane medzery su:");
     }
@@ -206,7 +206,11 @@ void alloc(char **data)
 }
 void realoc(char **data, int length)
 {
-    realloc(*data, sizeof(char)*length);
+    char *novy = realloc(*data, sizeof(char)*(length+1)); //znaky su ulozene od indexu 1
+    if(novy != NULL)
+    {
+        *data = novy;
+    }
 }
 void print_first_char(char *input)
 {
